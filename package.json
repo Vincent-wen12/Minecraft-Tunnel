@@ -1,0 +1,13 @@
+{
+  "name": "minecraft-tunnel",
+  "version": "1.0.0",
+  "description": "Cross-region Minecraft TCP tunnel proxy - forward Minecraft server traffic across regions",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}

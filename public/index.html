@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minecraft Tunnel - 跨区域联机通道</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Minecraft Tunnel</h1>
+      <p class="subtitle">跨区域联机 · TCP 隧道代理</p>
+    </header>
+
+    <!-- Server Info -->
+    <section class="server-info">
+      <div class="info-grid">
+        <div class="info-item">
+          <span class="label">服务器地址</span>
+          <span class="value" id="server-ip">加载中...</span>
+        </div>
+        <div class="info-item">
+          <span class="label">Web 端口</span>
+          <span class="value" id="web-port">-</span>
+        </div>
+        <div class="info-item">
+          <span class="label">运行状态</span>
+          <span class="value status-ok" id="server-status">● 运行中</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Add Tunnel Form -->
+    <section class="card">
+      <h2>创建隧道</h2>
+      <form id="tunnel-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name">隧道名称</label>
+            <input type="text" id="name" placeholder="例如: 我的世界生存服" required>
+          </div>
+          <div class="form-group">
+            <label for="targetHost">Minecraft 服务器 IP</label>
+            <input type="text" id="targetHost" placeholder="例如: 192.168.1.100 或 mc.example.com" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="targetPort">Minecraft 服务器端口</label>
+            <input type="number" id="targetPort" placeholder="25565" value="25565" min="1" max="65535" required>
+          </div>
+          <div class="form-group">
+            <label for="bindPort">隧道监听端口</label>
+            <input type="number" id="bindPort" placeholder="例如: 25566" min="1024" max="65535" required>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary">创建隧道</button>
+      </form>
+    </section>
+
+    <!-- Tunnel List -->
+    <section class="card">
+      <h2>隧道列表</h2>
+      <div id="tunnel-list">
+        <div class="empty-state">暂无隧道，请先创建一个</div>
+      </div>
+    </section>
+
+    <!-- How to Use -->
+    <section class="card">
+      <h2>使用说明</h2>
+      <div class="instructions">
+        <ol>
+          <li><strong>部署本程序</strong> — 部署到一台有公网 IP 的服务器（或 pxxlapp 平台）</li>
+          <li><strong>创建隧道</strong> — 填入你的 Minecraft 服务器地址和端口，指定一个监听端口</li>
+          <li><strong>启动隧道</strong> — 点击启动按钮，程序会开始监听指定端口</li>
+          <li><strong>分享地址</strong> — 将 <code>服务器IP:监听端口</code> 分享给好友</li>
+          <li><strong>加入游戏</strong> — 好友在 Minecraft 中添加该地址，即可跨区域联机</li>
+        </ol>
+        <div class="tip">
+          <strong>提示：</strong>确保服务器防火墙已放行你设定的监听端口。
+          如果部署在 pxxlapp，平台会自动分配公网地址。
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
